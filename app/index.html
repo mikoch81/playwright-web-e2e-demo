@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banking-like Shop Demo</title>
+    <style>
+      :root {
+        --bg: #0e1a2b;
+        --panel: #13233a;
+        --text: #eaf1ff;
+        --muted: #a7b8d6;
+        --accent: #3bc79d;
+        --danger: #ff7a7a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: radial-gradient(circle at top right, #1e3658 0%, var(--bg) 60%);
+        color: var(--text);
+      }
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      .card {
+        background: linear-gradient(180deg, #1a2e4c 0%, var(--panel) 100%);
+        border: 1px solid #26466f;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      h1 { margin-top: 0; }
+      label { display: block; margin-top: 8px; }
+      input, button {
+        border-radius: 8px;
+        border: 1px solid #355885;
+        padding: 10px;
+        margin-top: 6px;
+      }
+      input { width: 100%; background: #0f1f35; color: var(--text); }
+      button {
+        background: var(--accent);
+        color: #05291f;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .hidden { display: none; }
+      .error { color: var(--danger); }
+      .muted { color: var(--muted); }
+      ul { padding-left: 20px; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" id="login-card">
+        <h1>Panel klienta</h1>
+        <p class="muted">Dane logowania demo: user / secret123</p>
+        <label for="username">Login</label>
+        <input id="username" autocomplete="off" />
+        <label for="password">Haslo</label>
+        <input id="password" type="password" />
+        <button id="login-btn" type="button">Zaloguj</button>
+        <p id="login-error" class="error hidden">Nieprawidlowe dane logowania</p>
+      </section>
+
+      <section class="card hidden" id="shop-card">
+        <h2>Sklep</h2>
+        <ul>
+          <li>Klawiatura mechaniczna - 450 PLN</li>
+          <li>Mysz ergonomiczna - 250 PLN</li>
+        </ul>
+        <button id="add-cart-btn" type="button">Dodaj zestaw do koszyka</button>
+        <p id="cart-status" class="muted">Koszyk pusty</p>
+      </section>
+
+      <section class="card hidden" id="checkout-card">
+        <h2>Platnosc</h2>
+        <button id="pay-btn" type="button">Zaplac</button>
+        <p id="checkout-status" class="muted">Oczekuje na platnosc</p>
+      </section>
+    </main>
+
+    <script>
+      const state = {
+        loggedIn: false,
+        cartItems: 0,
+        paid: false
+      };
+
+      const loginCard = document.getElementById('login-card');
+      const shopCard = document.getElementById('shop-card');
+      const checkoutCard = document.getElementById('checkout-card');
+      const loginError = document.getElementById('login-error');
+      const cartStatus = document.getElementById('cart-status');
+      const checkoutStatus = document.getElementById('checkout-status');
+
+      function showAppAfterLogin() {
+        loginCard.classList.add('hidden');
+        shopCard.classList.remove('hidden');
+        checkoutCard.classList.remove('hidden');
+      }
+
+      document.getElementById('login-btn').addEventListener('click', () => {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if (username === 'user' && password === 'secret123') {
+          state.loggedIn = true;
+          loginError.classList.add('hidden');
+          showAppAfterLogin();
+          return;
+        }
+
+        loginError.classList.remove('hidden');
+      });
+
+      document.getElementById('add-cart-btn').addEventListener('click', () => {
+        if (!state.loggedIn) return;
+
+        state.cartItems += 1;
+        cartStatus.textContent = `Elementy w koszyku: ${state.cartItems}`;
+      });
+
+      document.getElementById('pay-btn').addEventListener('click', () => {
+        if (!state.loggedIn || state.cartItems === 0) {
+          checkoutStatus.textContent = 'Dodaj produkt do koszyka przed platnoscia';
+          return;
+        }
+
+        state.paid = true;
+        checkoutStatus.textContent = 'Platnosc zakonczona sukcesem';
+      });
+    </script>
+  </body>
+</html>

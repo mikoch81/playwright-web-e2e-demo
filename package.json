@@ -1,0 +1,16 @@
+{
+  "name": "qa-web-e2e-reliability-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio demo: Web E2E reliability pack with Playwright",
+  "scripts": {
+    "start": "node scripts/serve-demo.js",
+    "test:e2e": "./node_modules/.bin/playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "typescript": "^5.9.2"
+  }
+}
